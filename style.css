@@ -1,0 +1,260 @@
+/* 🌍 Base Reset & Global Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Montserrat', Arial, sans-serif;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #F8F9FA;
+  color: #333;
+  line-height: 1.6;
+}
+
+/* ✨ Header */
+header {
+  background: #FF6F61;
+  color: white;
+  padding: 20px 50px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+header h1 {
+  font-size: 2rem;
+  letter-spacing: 2px;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+nav ul li a {
+  text-decoration: none;
+  color: white;
+  font-weight: 600;
+  padding: 5px 0;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+nav ul li a::after {
+  content: '';
+  position: absolute;  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 3px;
+  background: #FFD166;
+  transition: width 0.3s ease;
+}
+
+nav ul li a:hover::after {
+  width: 100%;
+}
+
+nav ul li a:hover {
+  color: #FFD166;
+}
+
+/* 🖼️ Hero / Banner */
+.banner {
+  background: linear-gradient(120deg, #FF6F61, #FFD166);
+  height: 75vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  color: white;
+}
+
+.banner h1 {
+  font-size: 3rem;
+  text-shadow: 2px 2px 12px rgba(0,0,0,0.4);
+  animation: fadeInDown 1s ease forwards;
+}
+
+@keyframes fadeInDown {
+  0% { opacity: 0; transform: translateY(-50px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* 🏞️ About Section */
+.about {
+  padding: 80px 20px;
+  background-color: #ffffff;
+  text-align: center;
+}
+
+.about h1 {
+  color: #FF6F61;
+  margin-bottom: 30px;
+  font-size: 2.2rem;
+}
+
+.about p {
+  max-width: 600px;
+  margin: 0 auto;
+  color: #555;
+  font-size: 1.1rem;
+  line-height: 1.8;
+}
+
+/* 🌅 Destinations */
+.destinations {
+  padding: 80px 20px;
+  text-align: center;
+  background-color: #06D6A0;
+  color: white;
+}
+
+.destinations h1 {
+  font-size: 2.2rem;
+  margin-bottom: 50px;
+}
+
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+}
+
+.destination-card {
+  background-color: white;
+  border-radius: 15px;
+  overflow: hidden;
+  width: 270px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.destination-card:hover {
+  transform: translateY(-10px) rotate(-1deg);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+}
+
+.destination-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.destination-card h3 {
+  padding: 15px;
+  color: #FF6F61;
+  font-size: 1.3rem;
+}
+
+.destination-card p {
+  padding: 0 15px 20px;
+  font-size: 1rem;
+  color: #333;
+}
+
+/* ✉️ Contact Form */
+.contact {
+  padding: 70px 20px;
+  text-align: center;
+  background-color: #ffffff;
+}
+
+.contact h1 {
+  color: #FF6F61;
+  margin-bottom: 40px;
+  font-size: 2rem;
+}
+
+form {
+  margin: 0 auto;
+  width: 350px;
+  background: #F8F9FA;
+  padding: 30px 35px;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+form label {
+  display: block;
+  text-align: left;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 8px;
+}
+
+form input,
+form textarea,
+form select {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 20px;
+  border: 1px solid #ccc;
+  border-radius: 12px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+form input:focus,
+form textarea:focus,
+form select:focus {
+  border-color: #FF6F61;
+  box-shadow: 0 0 10px rgba(255,111,97,0.3);
+  outline: none;
+}
+
+form button {
+  background-color: #FF6F61;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+form button:hover {
+  background-color: #FFD166;
+  color: #333;
+}
+
+/* ⚓ Footer */
+footer {
+  background-color: #FF6F61;
+  color: white;
+  text-align: center;
+  padding: 25px;
+  font-size: 1rem;
+}
+
+/* 📱 Responsive Design */
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  nav ul {
+    justify-content: center;
+    gap: 15px;
+  }
+
+  .gallery {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  form {
+    width: 100%;
+    max-width: 400px;
+  }
+}
